@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-warm: #FAF7F2;
+  --ink-dark: #162032;
+  --ink-muted: #5A6778;
+  --mint: #18A999;
+  --coral: #FF6B57;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-warm);
+  color: var(--ink-dark);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+#portrait-guard { display: none; }
+@media (orientation: portrait) and (max-width: 767px) {
+  #portrait-guard { display: flex; }
+}
+
+@keyframes gentleBreathe {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.014) translateY(-2px); }
+}
+@keyframes talkBounce {
+  0%, 100% { transform: scale(1.012) translateY(0px) rotate(0deg); }
+  33% { transform: scale(1.024) translateY(-3px) rotate(-0.7deg); }
+  66% { transform: scale(1.016) translateY(-1px) rotate(0.7deg); }
+}
+@keyframes headNod {
+  0%, 100% { transform: scale(1.01) translateY(0px) rotate(0deg); }
+  30% { transform: scale(1.015) translateY(5px) rotate(-1.4deg); }
+  60% { transform: scale(1.012) translateY(-1px) rotate(0.6deg); }
+  85% { transform: scale(1.015) translateY(4px) rotate(-0.8deg); }
+}
+@keyframes praiseJump {
+  0% { transform: scale(1) translateY(0px); }
+  18% { transform: scale(1.05, 0.94) translateY(6px); }
+  45% { transform: scale(0.97, 1.05) translateY(-22px) rotate(-1.2deg); }
+  68% { transform: scale(1.03, 0.97) translateY(2px) rotate(0.8deg); }
+  84% { transform: scale(0.99, 1.02) translateY(-9px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+@keyframes orbPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.78; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.motion-idle { animation: gentleBreathe 3.8s ease-in-out infinite; }
+.motion-speaking { animation: talkBounce 0.52s ease-in-out infinite; }
+.motion-nod { animation: headNod 1.15s ease-in-out infinite; }
+.motion-jump { animation: praiseJump 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.wait-orb { animation: orbPulse 2.1s ease-in-out infinite; }
+
+.btn-tactile {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.btn-tactile:active { transform: scale(0.96); }
+
+.chunk-active {
+  background: #18A999 !important;
+  color: #FFFFFF !important;
+  border-color: #18A999 !important;
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-idle, .motion-speaking, .motion-nod, .motion-jump, .wait-orb { animation: none; }
+  .btn-tactile { transition: none; }
+}
